@@ -7,7 +7,9 @@
 [sub_resource type="Environment" id="Environment_tif62"]
 background_mode = 1
 background_color = Color(0.9122889, 0.9122889, 0.9122887, 1)
-ambient_light_source = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.53860277, 0.5386023, 0.5386025, 1)
+ambient_light_energy = 1.5
 ssao_enabled = true
 glow_enabled = true
 glow_bloom = 0.3

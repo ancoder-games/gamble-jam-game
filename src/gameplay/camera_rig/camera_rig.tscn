@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c44xa83m7ve64"]
 
-[ext_resource type="PackedScene" uid="uid://ggaimihhvv5k" path="res://assets/models/bread.blend" id="1_ke8m1"]
 [ext_resource type="Script" uid="uid://bolonuj8ogr4e" path="res://src/gameplay/camera_rig/camera_rig.gd" id="1_qurka"]
 [ext_resource type="PackedScene" uid="uid://btrow7ovj2pu" path="res://assets/vfx/dust_particles.tscn" id="2_qurka"]
 
@@ -12,12 +11,9 @@ script = ExtResource("1_qurka")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.25)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=1679982576]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, -1.1920929e-07, 0, 1.1920929e-07, 0.99999994, 0, 0, 1.1920929e-07)
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742278e-08, 0, -0.99999994, 0, 0, 1.1920929e-07)
 light_energy = 0.8
 shadow_enabled = true
-
-[node name="BreadModel" parent="Camera3D" unique_id=1928244302 instance=ExtResource("1_ke8m1")]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0.0003118217, -0.008381013, -1.1459585)
 
 [node name="DustParticles" parent="Camera3D" unique_id=1226178422 instance=ExtResource("2_qurka")]
 transform = Transform3D(-1, 5.16436e-08, -1.4188963e-07, 0, 0.93969256, 0.3420201, 1.509958e-07, 0.3420201, -0.93969256, 0, 0, -2)
