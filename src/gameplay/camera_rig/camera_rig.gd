@@ -1,5 +1,6 @@
 extends Node3D
 
+@export var enabled: bool = true
 @export var sensitivity: float = 0.01
 @export var zoom_sensitivity: float = 0.1
 
@@ -9,6 +10,8 @@ var relative: Vector2 = Vector2.ZERO
 var target_zoom: float = 1.0
 
 func _input(event: InputEvent) -> void:
+	if not enabled: return
+	
 	if event is InputEventMouseButton:
 		var e: InputEventMouseButton = event
 		if e.is_pressed():
@@ -26,6 +29,8 @@ func _input(event: InputEvent) -> void:
 		relative += e.relative
 
 func _process(delta: float) -> void:
+	if not enabled: return
+
 	if Input.is_action_pressed("drag"):
 		rotation.y -= relative.x * sensitivity
 		rotation.x -= relative.y * sensitivity
