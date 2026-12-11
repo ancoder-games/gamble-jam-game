@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cj41xlsjjorku"]
 
+[ext_resource type="Script" uid="uid://8birg35x6rby" path="res://src/gameplay/toaster/toaster.gd" id="1_jn6k3"]
 [ext_resource type="PackedScene" uid="uid://rlnl60ljxg55" path="res://assets/models/toaster.blend" id="1_q02wd"]
 [ext_resource type="PackedScene" uid="uid://ggaimihhvv5k" path="res://assets/models/bread.blend" id="2_25xah"]
 [ext_resource type="Script" uid="uid://dxdjohhyvdlyd" path="res://src/gameplay/components/interactable_component.gd" id="3_thneu"]
@@ -128,7 +129,11 @@ size = Vector3(0.05291748, 0.085632324, 0.19824219)
 [sub_resource type="BoxShape3D" id="BoxShape3D_jn6k3"]
 size = Vector3(0.107421875, 0.1743164, 0.20898438)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rkfhq"]
+size = Vector3(0.7221985, 0.4616394, 0.48980713)
+
 [node name="Toaster" type="Node3D" unique_id=1350500497]
+script = ExtResource("1_jn6k3")
 
 [node name="ToasterModel" parent="." unique_id=1159736789 instance=ExtResource("1_q02wd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28745282, 0)
@@ -145,9 +150,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3450971, -0.11461946)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3450971, 0.11606367)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=510386378]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_jn6k3")
 
 [node name="HandleInteractable" type="Area3D" parent="." unique_id=2090861706 node_paths=PackedStringArray("mesh")]
+unique_name_in_owner = true
 script = ExtResource("3_thneu")
 mesh = NodePath("../ToasterModel/Handle")
 metadata/_custom_type_script = "uid://dxdjohhyvdlyd"
@@ -158,6 +165,7 @@ shape = SubResource("BoxShape3D_thneu")
 debug_color = Color(0, 0.6, 0, 0.41960785)
 
 [node name="KnobInteractable" type="Area3D" parent="." unique_id=1822868879 node_paths=PackedStringArray("mesh")]
+unique_name_in_owner = true
 script = ExtResource("3_thneu")
 mesh = NodePath("../ToasterModel/Knob")
 metadata/_custom_type_script = "uid://dxdjohhyvdlyd"
@@ -166,5 +174,11 @@ metadata/_custom_type_script = "uid://dxdjohhyvdlyd"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42465973, 0.012451172, 0)
 shape = SubResource("BoxShape3D_jn6k3")
 debug_color = Color(0, 0.6, 0, 0.41960785)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1227904507]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=804130769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0051727295, 0.011306763, -0.00076293945)
+shape = SubResource("BoxShape3D_rkfhq")
 
 [editable path="ToasterModel"]
