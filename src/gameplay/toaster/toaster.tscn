@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cj41xlsjjorku"]
+
+[ext_resource type="PackedScene" uid="uid://rlnl60ljxg55" path="res://assets/models/toaster.blend" id="1_q02wd"]
+
+[node name="Toaster" type="Node3D" unique_id=1350500497]
+
+[node name="ToasterModel" parent="." unique_id=1159736789 instance=ExtResource("1_q02wd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28745282, 0)
+
+[editable path="ToasterModel"]
