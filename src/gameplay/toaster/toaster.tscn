@@ -1,10 +1,143 @@
 [gd_scene format=3 uid="uid://cj41xlsjjorku"]
 
 [ext_resource type="PackedScene" uid="uid://rlnl60ljxg55" path="res://assets/models/toaster.blend" id="1_q02wd"]
+[ext_resource type="PackedScene" uid="uid://ggaimihhvv5k" path="res://assets/models/bread.blend" id="2_25xah"]
+
+[sub_resource type="Animation" id="Animation_25xah"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ToasterModel/Handle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.38559398, 0.40551803, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ToasterModel/Bread:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ToasterModel/Knob:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_thneu"]
+resource_name = "handle_down"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ToasterModel/Handle:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.38559398, 0.40551803, 0), Vector3(-0.38559398, 0.17719513, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ToasterModel/Bread:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.24933946, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jn6k3"]
+resource_name = "handle_up"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ToasterModel/Handle:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.38559398, 0.17719513, 0), Vector3(-0.38559398, 0.40551803, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ToasterModel/Bread:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.24933946, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rkfhq"]
+resource_name = "knob_spin"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ToasterModel/Knob:rotation")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-3.1415925, 0, 0), Vector3(-5.7595863, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jn6k3"]
+_data = {
+&"RESET": SubResource("Animation_25xah"),
+&"handle_down": SubResource("Animation_thneu"),
+&"handle_up": SubResource("Animation_jn6k3"),
+&"knob_spin": SubResource("Animation_rkfhq")
+}
 
 [node name="Toaster" type="Node3D" unique_id=1350500497]
 
 [node name="ToasterModel" parent="." unique_id=1159736789 instance=ExtResource("1_q02wd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28745282, 0)
+
+[node name="Handle" parent="ToasterModel" index="0" unique_id=1262571278]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -0.38559398, 0.40551803, 0)
+
+[node name="Bread" type="Node3D" parent="ToasterModel" unique_id=1568231477]
+
+[node name="BreadModel1" parent="ToasterModel/Bread" unique_id=1928244302 instance=ExtResource("2_25xah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3450971, -0.11461946)
+
+[node name="BreadModel2" parent="ToasterModel/Bread" unique_id=1827828168 instance=ExtResource("2_25xah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3450971, 0.11606367)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=510386378]
+libraries/ = SubResource("AnimationLibrary_jn6k3")
 
 [editable path="ToasterModel"]
