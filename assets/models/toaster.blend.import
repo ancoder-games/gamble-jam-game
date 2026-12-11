@@ -44,7 +44,7 @@ _subresources={
 "materials": {
 "tiny_treats_1": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/materials/toaster.tres",
+"use_external/fallback_path": "res://assets/materials/tinytreats_stylized.tres",
 "use_external/path": "uid://cmqldrhlcq5me"
 }
 }
