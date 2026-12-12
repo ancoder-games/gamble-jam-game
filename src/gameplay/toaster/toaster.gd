@@ -9,6 +9,8 @@ func _ready() -> void:
 
 	handle_interactable.interacted.connect(_on_handle_interacted)
 	knob_interactable.interacted.connect(_on_knob_interacted)
+	
+	knob_interactable.enabled = false
 
 func _on_game_started() -> void:
 	anim.play("start_game")
@@ -16,6 +18,8 @@ func _on_game_started() -> void:
 func _on_handle_interacted() -> void:
 	handle_interactable.enabled = false
 	anim.play("handle_down")
+
+	knob_interactable.enabled = true
 
 func _on_knob_interacted() -> void:
 	knob_interactable.enabled = false

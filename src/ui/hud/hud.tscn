@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://jftgg6qnf5f3"]
+
+[ext_resource type="FontFile" uid="uid://ixwyl0yp5bit" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="1_jobw0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cvkdw"]
+font = ExtResource("1_jobw0")
+font_size = 80
+font_color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="HUD" type="Control" unique_id=353423389]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Timer" type="Label" parent="." unique_id=1406449230]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -411.0
+offset_top = -93.0
+offset_right = 411.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+text = "00:00"
+label_settings = SubResource("LabelSettings_cvkdw")
+horizontal_alignment = 1
+vertical_alignment = 1
