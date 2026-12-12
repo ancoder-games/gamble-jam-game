@@ -12,5 +12,6 @@ func _on_game_started() -> void:
 	camera_rig.enabled = true
 
 func _process(delta: float) -> void:
+	# Make toaster spin in the main menu
 	if not Global.game_active:
-		camera_rig.rotation_degrees.y += 10 * delta
+		camera_rig.rotation_degrees.y += 15 * delta
