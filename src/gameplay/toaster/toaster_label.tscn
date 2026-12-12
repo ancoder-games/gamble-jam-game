@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dg2okms44r1bn"]
+
+[ext_resource type="Texture2D" uid="uid://cjdp58wg7e8m2" path="res://assets/textures/label.png" id="1_cq1w1"]
+
+[node name="ToasterLabel" type="Sprite3D" unique_id=1963025879]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+pixel_size = 0.0005
+shaded = true
+texture = ExtResource("1_cq1w1")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1963907282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.001)
+pixel_size = 0.0005
+shaded = true
+modulate = Color(0, 0, 0, 1)
+text = "Model: T04573R
+
+Serial Number: 
+"
+outline_size = 0

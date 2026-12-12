@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://lpa5l8h5vt50"]
+
+[ext_resource type="FontFile" uid="uid://ixwyl0yp5bit" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="1_2hyyg"]
+[ext_resource type="Theme" uid="uid://k17ubpdshl2u" path="res://assets/ui_themes/menus.tres" id="1_4ux21"]
+[ext_resource type="Script" uid="uid://q3n0gmt4rj2u" path="res://src/ui/main_menu/main_menu.gd" id="2_osdni"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kh4jo"]
+font = ExtResource("1_2hyyg")
+font_size = 80
+font_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="Animation" id="Animation_osdni"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_3oi2e"]
+resource_name = "disappear"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vivct"]
+_data = {
+&"RESET": SubResource("Animation_osdni"),
+&"disappear": SubResource("Animation_3oi2e")
+}
+
+[node name="MainMenu" type="Control" unique_id=300320391]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_4ux21")
+script = ExtResource("2_osdni")
+
+[node name="Title" type="Label" parent="." unique_id=33092152]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -411.0
+offset_top = 55.0
+offset_right = 411.0
+offset_bottom = 136.0
+grow_horizontal = 2
+text = "Don't Burn The Toast"
+label_settings = SubResource("LabelSettings_kh4jo")
+
+[node name="PlayButton" type="Button" parent="." unique_id=60189218]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.00006
+offset_top = -43.0
+offset_right = 90.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 50
+text = "Play"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1757014125]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_vivct")

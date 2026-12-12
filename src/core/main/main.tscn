@@ -3,27 +3,36 @@
 [ext_resource type="Script" uid="uid://cem07vlayo1jy" path="res://src/core/main/main.gd" id="1_6t2ow"]
 [ext_resource type="PackedScene" uid="uid://cj41xlsjjorku" path="res://src/gameplay/toaster/toaster.tscn" id="2_eijcj"]
 [ext_resource type="PackedScene" uid="uid://c44xa83m7ve64" path="res://src/gameplay/camera_rig/camera_rig.tscn" id="3_tif62"]
+[ext_resource type="PackedScene" uid="uid://lpa5l8h5vt50" path="res://src/ui/main_menu/main_menu.tscn" id="4_5fl30"]
 
 [sub_resource type="Environment" id="Environment_tif62"]
 background_mode = 1
 background_color = Color(0.9122889, 0.9122889, 0.9122887, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.53860277, 0.5386023, 0.5386025, 1)
-ambient_light_energy = 1.5
+reflected_light_source = 1
+tonemap_mode = 1
+tonemap_exposure = 1.3
+tonemap_white = 1.4
 ssao_enabled = true
 glow_enabled = true
 glow_bloom = 0.3
 adjustment_enabled = true
-adjustment_brightness = 0.9
-adjustment_contrast = 1.1
+adjustment_saturation = 1.1
 
 [node name="Main" type="Node3D" unique_id=1855025876]
 script = ExtResource("1_6t2ow")
 
 [node name="Toaster" parent="." unique_id=1350500497 instance=ExtResource("2_eijcj")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0103315115, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=740792812]
 environment = SubResource("Environment_tif62")
 
 [node name="CameraRig" parent="." unique_id=1105538375 instance=ExtResource("3_tif62")]
+unique_name_in_owner = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=114959290]
+
+[node name="MainMenu" parent="UI" unique_id=300320391 instance=ExtResource("4_5fl30")]

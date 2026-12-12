@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3 uid="uid://ci7bjmi6jlv40"]
+
+[ext_resource type="FontFile" uid="uid://12mmtbreaawa" path="res://assets/fonts/Rubik-VariableFont_wght.ttf" id="1_dqm0b"]
+
+[resource]
+base_font = ExtResource("1_dqm0b")
+variation_opentype = {
+2003265652: 800
+}

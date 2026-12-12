@@ -1,4 +1,5 @@
 extends Node3D
+class_name CameraRig
 
 @export var enabled: bool = true
 @export var sensitivity: float = 0.01
@@ -11,7 +12,7 @@ var target_zoom: float = 1.0
 
 func _input(event: InputEvent) -> void:
 	if not enabled: return
-	
+
 	if event is InputEventMouseButton:
 		var e: InputEventMouseButton = event
 		if e.is_pressed():
@@ -39,4 +40,4 @@ func _process(delta: float) -> void:
 
 	relative = Vector2.ZERO
 	
-	camera.fov = lerpf(camera.fov, target_zoom * 75.0, delta * 20.0)
+	camera.fov = lerpf(camera.fov, target_zoom * 75.0, delta * 10.0)
