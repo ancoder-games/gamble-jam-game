@@ -1,8 +1,20 @@
 [gd_resource type="Theme" format=3 uid="uid://k17ubpdshl2u"]
 
 [ext_resource type="Texture2D" uid="uid://c8ft1ph1kojv2" path="res://assets/textures/default_button.svg" id="1_7vs3h"]
+[ext_resource type="AudioStream" uid="uid://bo2u7hsjays1b" path="res://assets/ModernUISFX/toggle_off_01.wav" id="1_ehpt8"]
 [ext_resource type="FontVariation" uid="uid://ci7bjmi6jlv40" path="res://assets/fonts/Rubik-800.tres" id="1_mwkhr"]
 [ext_resource type="Texture2D" uid="uid://bxfvpywfy6jtx" path="res://assets/textures/hover_button.svg" id="2_2txtp"]
+[ext_resource type="AudioStream" uid="uid://cof51ump3fhkq" path="res://assets/ModernUISFX/button_press_tap_01.wav" id="2_hu50e"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8naut"]
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("1_ehpt8")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nfov0"]
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("2_hu50e")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2txtp"]
 texture = ExtResource("2_2txtp")
@@ -26,6 +38,8 @@ region_rect = Rect2(0, 0, 308, 148)
 
 [resource]
 default_font = ExtResource("1_mwkhr")
+Button/sounds/hover_sound = SubResource("AudioStreamRandomizer_8naut")
+Button/sounds/pressed_sound = SubResource("AudioStreamRandomizer_nfov0")
 Button/styles/hover = SubResource("StyleBoxTexture_2txtp")
 Button/styles/normal = SubResource("StyleBoxTexture_4ux21")
 Button/styles/pressed = SubResource("StyleBoxTexture_2txtp")
