@@ -265,16 +265,16 @@ transform = Transform3D(-0.8660254, 0.5, -9.7566044e-08, 8.742278e-08, -4.371139
 [node name="TimerSFX" type="AudioStreamPlayer3D" parent="." unique_id=252216702]
 unique_name_in_owner = true
 stream = ExtResource("7_1srup")
-volume_db = -25.0
+volume_db = -20.0
 pitch_scale = 0.8
 
 [node name="HandleSFX" type="AudioStreamPlayer3D" parent="." unique_id=1034254280]
 stream = ExtResource("8_mkm5i")
-volume_db = -22.0
+volume_db = -15.0
 
 [node name="KnobSFX" type="AudioStreamPlayer3D" parent="." unique_id=670073095]
 stream = ExtResource("9_6upem")
-volume_db = -20.0
+volume_db = -15.0
 pitch_scale = 0.8
 
 [editable path="ToasterModel"]
