@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://c4n87uqnemaex"]
 
-[ext_resource type="PackedScene" uid="uid://4hlse8nlt2pg" path="res://src/gameplay/toaster/keypad_ui.tscn" id="1_2ajt2"]
+[ext_resource type="PackedScene" uid="uid://4hlse8nlt2pg" path="res://src/gameplay/keypad/keypad_ui.tscn" id="1_2ajt2"]
 [ext_resource type="Script" uid="uid://bn3mukgrxp73u" path="res://src/gameplay/toaster/toaster_keypad.gd" id="1_ywdri"]
-[ext_resource type="Script" uid="uid://bevxnsey2fsne" path="res://src/gameplay/toaster/keypad_ui.gd" id="3_2hc2g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2hc2g"]
 size = Vector3(0.75219727, 1, 0.09698486)
@@ -16,6 +15,43 @@ albedo_texture = SubResource("ViewportTexture_2ajt2")
 
 [sub_resource type="QuadMesh" id="QuadMesh_8naut"]
 size = Vector2(0.769, 1)
+
+[sub_resource type="Animation" id="Animation_ywdri"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("./MeshInstance3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2hc2g"]
+resource_name = "appear"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("./MeshInstance3D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.001, 0.001, 0.001), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b7i28"]
+_data = {
+&"RESET": SubResource("Animation_ywdri"),
+&"appear": SubResource("Animation_2hc2g")
+}
 
 [node name="ToasterKeypad" type="Area3D" unique_id=620424608]
 monitoring = false
@@ -36,4 +72,8 @@ unique_name_in_owner = true
 size = Vector2i(400, 520)
 
 [node name="KeypadUI" parent="MeshInstance3D/SubViewport" unique_id=1294148953 instance=ExtResource("1_2ajt2")]
-script = ExtResource("3_2hc2g")
+unique_name_in_owner = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2047070156]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_b7i28")

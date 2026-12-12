@@ -5,5 +5,5 @@ class_name ToasterLabel
 
 const text_template: String = "Model: T04573R\n\nS/N: %s"
 
-func change_serial_number(sn: int) -> void:
-	label.text = text_template % str(sn)
+func change_serial_number(sn: String) -> void:
+	label.text = text_template % sn

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://8birg35x6rby" path="res://src/gameplay/toaster/toaster.gd" id="1_jn6k3"]
 [ext_resource type="PackedScene" uid="uid://rlnl60ljxg55" path="res://assets/models/toaster.blend" id="1_q02wd"]
 [ext_resource type="PackedScene" uid="uid://ggaimihhvv5k" path="res://assets/models/bread.blend" id="2_25xah"]
+[ext_resource type="PackedScene" uid="uid://cuuxqxyjkvsh7" path="res://assets/BinbunVFX/fire_effects/effects/Fire/fire_07.tscn" id="3_rpo1m"]
 [ext_resource type="Script" uid="uid://dxdjohhyvdlyd" path="res://src/gameplay/components/interactable_component.gd" id="3_thneu"]
 [ext_resource type="Material" uid="uid://cjbywe8tt2dep" path="res://assets/materials/burnt.tres" id="4_rkfhq"]
 [ext_resource type="PackedScene" uid="uid://dg2okms44r1bn" path="res://src/gameplay/toaster/toaster_label.tscn" id="6_8naut"]
@@ -10,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://cb5v8vqgfaeyq" path="res://assets/sfx/Toaster Spring Handle Push Down 2 - QuickSounds.com.mp3" id="8_mkm5i"]
 [ext_resource type="AudioStream" uid="uid://dwo0vsoc4l718" path="res://assets/sfx/freesound_community-wind-up2-106350.mp3" id="9_6upem"]
 [ext_resource type="PackedScene" uid="uid://c4n87uqnemaex" path="res://src/gameplay/toaster/toaster_keypad.tscn" id="10_d1yxb"]
+[ext_resource type="AudioStream" uid="uid://npr0406kwlxv" path="res://assets/sfx/toaster-pop-ding-bosnow-1-00-03.mp3" id="11_x7sdf"]
 
 [sub_resource type="Animation" id="Animation_25xah"]
 length = 0.001
@@ -68,6 +70,18 @@ tracks/4/path = NodePath("KnobSFX:playing")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DoneSFX:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -141,6 +155,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, -0.24933946, 0), Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DoneSFX:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_rkfhq"]
 resource_name = "knob_spin"
@@ -206,12 +232,18 @@ size = Vector3(0.7221985, 0.4616394, 0.48980713)
 
 [node name="Toaster" type="Node3D" unique_id=1350500497]
 script = ExtResource("1_jn6k3")
+burnt_material = ExtResource("4_rkfhq")
 
 [node name="ToasterModel" parent="." unique_id=1159736789 instance=ExtResource("1_q02wd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28745282, 0)
 
 [node name="Handle" parent="ToasterModel" index="0" unique_id=1871789101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38559398, 0.40551803, 0)
+
+[node name="FireVFX" parent="ToasterModel" unique_id=44955625 instance=ExtResource("3_rpo1m")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6710884, 0)
+emitting = false
 
 [node name="Bread" type="Node3D" parent="ToasterModel" unique_id=1568231477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -277,6 +309,11 @@ volume_db = -15.0
 [node name="KnobSFX" type="AudioStreamPlayer3D" parent="." unique_id=670073095]
 stream = ExtResource("9_6upem")
 volume_db = -15.0
+pitch_scale = 0.8
+
+[node name="DoneSFX" type="AudioStreamPlayer3D" parent="." unique_id=746480275]
+stream = ExtResource("11_x7sdf")
+volume_db = -10.0
 pitch_scale = 0.8
 
 [node name="ToasterKeypad" parent="." unique_id=1609595180 instance=ExtResource("10_d1yxb")]

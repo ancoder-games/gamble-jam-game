@@ -1,12 +1,27 @@
 extends Area3D
 class_name ToasterKeypad
 
+## Interactive 3D GUI
+## Derived from https://github.com/godotengine/godot-demo-projects/blob/master/viewport/gui_in_3d/gui_3d.gd
+
 @onready var subviewport: SubViewport = %SubViewport
 @onready var mesh_instance: MeshInstance3D = %MeshInstance3D
+@onready var ui: KeypadUI = %KeypadUI
+@onready var anim: AnimationPlayer = %AnimationPlayer
 
 var _mouse_inside: bool = false
 var _last_event_pos2D: Vector2 = Vector2.ZERO
 var _last_event_time: float = -1.0
+
+func _ready() -> void:
+    mesh_instance.scale = Vector3(0.001, 0.001, 0.001)
+    ui.enabled = false
+
+
+func appear() -> void:
+    anim.play("appear")
+    await anim.animation_finished
+    ui.enabled = true
 
 func _mouse_enter() -> void:
     _mouse_inside = true

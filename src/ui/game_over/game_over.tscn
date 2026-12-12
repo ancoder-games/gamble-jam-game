@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://dei662bty8cyf"]
+
+[ext_resource type="Theme" uid="uid://k17ubpdshl2u" path="res://assets/ui_themes/menus.tres" id="1_0ajsg"]
+[ext_resource type="Script" uid="uid://dha5tdbb8pu1g" path="res://src/ui/game_over/game_over.gd" id="2_2yh50"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knaqs"]
+bg_color = Color(0.90533507, 0.9053352, 0.90533507, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_0ajsg"]
+font_size = 40
+font_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2yh50"]
+font_size = 32
+font_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="Animation" id="Animation_m1kyr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_e4cs3"]
+resource_name = "appear"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:offset_transform_scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.19999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f0fir"]
+_data = {
+&"RESET": SubResource("Animation_m1kyr"),
+&"appear": SubResource("Animation_e4cs3")
+}
+
+[node name="GameOver" type="Control" unique_id=192213213]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0ajsg")
+script = ExtResource("2_2yh50")
+
+[node name="Panel" type="Panel" parent="." unique_id=130563408]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -224.0
+offset_right = 250.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_knaqs")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=101586683]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 27
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=456266531]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer2" unique_id=384879830]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 0
+
+[node name="Header" type="Label" parent="Panel/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=688544011]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Horray you made coal!"
+label_settings = SubResource("LabelSettings_0ajsg")
+horizontal_alignment = 1
+
+[node name="Subtext" type="Label" parent="Panel/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1156869573]
+unique_name_in_owner = true
+layout_mode = 2
+text = "\"Were you even trying?\""
+label_settings = SubResource("LabelSettings_2yh50")
+horizontal_alignment = 1
+
+[node name="MainMenu" type="Button" parent="Panel/MarginContainer/VBoxContainer2" unique_id=456434909]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+custom_maximum_size = Vector2(-1, 354)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "Main Menu"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1934005724]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_f0fir")

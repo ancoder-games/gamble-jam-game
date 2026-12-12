@@ -10,7 +10,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if visible:
 		timer_label.text = "%02d:%02d" % [floor(Global.timer / 60), fmod(Global.timer, 60)]
-		if Global.timer < 30.0 and not anim.is_playing():
+		if Global.timer < 15.0 and not anim.is_playing():
 			anim.play("flash")
 
 func _on_timer_started() -> void:
