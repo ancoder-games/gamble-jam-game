@@ -13,7 +13,7 @@ func _ready() -> void:
 func _on_game_over() -> void:
 	if Global.timer <= 0:
 		header.text = "You made coal!"
-		subtext.text = "\"It's a fire hazard?\""
+		subtext.text = "\"It's a fire hazard!\""
 	elif Global.timer <= 30:
 		header.text = "You made \"toast\"!"
 		subtext.text = "\"Is this edible?\""
