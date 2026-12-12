@@ -1,21 +1,88 @@
 [gd_scene format=3 uid="uid://jftgg6qnf5f3"]
 
+[ext_resource type="Script" uid="uid://djbfdwvosphc" path="res://src/ui/hud/hud.gd" id="1_cvkdw"]
 [ext_resource type="FontFile" uid="uid://ixwyl0yp5bit" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="1_jobw0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_cvkdw"]
 font = ExtResource("1_jobw0")
 font_size = 80
 font_color = Color(0.2, 0.2, 0.2, 1)
+outline_size = 25
+outline_color = Color(0.8192276, 0.81922776, 0.8192277, 1)
+
+[sub_resource type="Animation" id="Animation_cvkdw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_udh2q"]
+resource_name = "appear"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_076te"]
+_data = {
+&"RESET": SubResource("Animation_cvkdw"),
+&"appear": SubResource("Animation_udh2q")
+}
 
 [node name="HUD" type="Control" unique_id=353423389]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_cvkdw")
 
 [node name="Timer" type="Label" parent="." unique_id=1406449230]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -33,3 +100,7 @@ text = "00:00"
 label_settings = SubResource("LabelSettings_cvkdw")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=383675000]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_076te")

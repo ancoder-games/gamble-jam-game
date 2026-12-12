@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cj41xlsjjorku" path="res://src/gameplay/toaster/toaster.tscn" id="2_eijcj"]
 [ext_resource type="PackedScene" uid="uid://c44xa83m7ve64" path="res://src/gameplay/camera_rig/camera_rig.tscn" id="3_tif62"]
 [ext_resource type="PackedScene" uid="uid://lpa5l8h5vt50" path="res://src/ui/main_menu/main_menu.tscn" id="4_5fl30"]
+[ext_resource type="Script" uid="uid://lkln2fv2glh1" path="res://src/gameplay/camera_rig/light.gd" id="4_ijhwt"]
 [ext_resource type="PackedScene" uid="uid://jftgg6qnf5f3" path="res://src/ui/hud/hud.tscn" id="5_yfg2f"]
 
 [sub_resource type="Environment" id="Environment_tif62"]
@@ -33,6 +34,13 @@ environment = SubResource("Environment_tif62")
 
 [node name="CameraRig" parent="." unique_id=1105538375 instance=ExtResource("3_tif62")]
 unique_name_in_owner = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=895227652 node_paths=PackedStringArray("camera_rig")]
+transform = Transform3D(-1, -4.664005e-14, -8.742273e-08, -7.5710325e-08, 0.49999985, 0.86602545, 4.3711307e-08, 0.86602545, -0.49999985, 0, -5.9604645e-08, 1.1920929e-07)
+light_energy = 0.5
+shadow_enabled = true
+script = ExtResource("4_ijhwt")
+camera_rig = NodePath("../CameraRig")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=114959290]
 
