@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bevxnsey2fsne" path="res://src/gameplay/keypad/keypad_ui.gd" id="1_ly2jh"]
 [ext_resource type="FontFile" uid="uid://1i7l40cn2wx" path="res://assets/fonts/7segment.ttf" id="2_vj1wx"]
 [ext_resource type="FontVariation" uid="uid://ci7bjmi6jlv40" path="res://assets/fonts/Rubik-800.tres" id="3_n6dmn"]
+[ext_resource type="AudioStream" uid="uid://pc1n0n26xhwp" path="res://assets/sfx/beep.ogg" id="4_vj1wx"]
+[ext_resource type="AudioStream" uid="uid://c4lwolplgt806" path="res://assets/ModernUISFX/error_generic_04.wav" id="5_n6dmn"]
+[ext_resource type="AudioStream" uid="uid://6yk3arnm6fyr" path="res://assets/ModernUISFX/success_generic_02.wav" id="6_fc6vp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ajt2"]
 bg_color = Color(0.2, 0.2, 0.2, 1)
@@ -44,6 +47,30 @@ tracks/1/keys = {
 "update": 1,
 "values": [""]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("IncorrectSFX:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CorrectSFX:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_mj6qc"]
 resource_name = "correct"
@@ -59,6 +86,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(0.21450004, 0.99, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CorrectSFX:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_jgagg"]
@@ -87,6 +126,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [""]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("IncorrectSFX:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xqs66"]
@@ -260,3 +311,16 @@ text = "9"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1641204017]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_xqs66")
+
+[node name="BeepSFX" type="AudioStreamPlayer" parent="." unique_id=2095676396]
+unique_name_in_owner = true
+stream = ExtResource("4_vj1wx")
+volume_db = -12.0
+
+[node name="IncorrectSFX" type="AudioStreamPlayer" parent="." unique_id=314163489]
+stream = ExtResource("5_n6dmn")
+volume_db = -15.0
+
+[node name="CorrectSFX" type="AudioStreamPlayer" parent="." unique_id=597373971]
+stream = ExtResource("6_fc6vp")
+volume_db = -15.0
