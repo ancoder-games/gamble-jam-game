@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://4hlse8nlt2pg"]
+
+[ext_resource type="FontFile" uid="uid://1i7l40cn2wx" path="res://assets/fonts/7segment.ttf" id="1_tmmp8"]
+[ext_resource type="FontVariation" uid="uid://ci7bjmi6jlv40" path="res://assets/fonts/Rubik-800.tres" id="2_mj6qc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ajt2"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mj6qc"]
+
+[node name="KeypadUI" type="Control" unique_id=1294148953]
+custom_minimum_size = Vector2(400, 520)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 376.0
+offset_top = 64.0
+offset_right = -376.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=243620472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ajt2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1485444855]
+custom_maximum_size = Vector2(400, 520)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.5
+offset_top = -4.5
+offset_right = 7.5
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=983931223]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+
+[node name="Panel" type="Panel" parent="VBoxContainer/MarginContainer" unique_id=1990736180]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer/Panel" unique_id=405248005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.5
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="Input" type="LineEdit" parent="VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=482485178]
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("1_tmmp8")
+theme_override_font_sizes/font_size = 90
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mj6qc")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_mj6qc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mj6qc")
+text = "0000000"
+alignment = 2
+max_length = 7
+editable = false
+flat = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=1502354566]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MarginContainer2" unique_id=317752254]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="1" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=1537480225]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "1"
+
+[node name="2" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=1698862291]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "2"
+
+[node name="3" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=1725423303]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "3"
+
+[node name="4" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=1104164463]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "4"
+
+[node name="5" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=176215816]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "5"
+
+[node name="6" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=363883073]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "6"
+
+[node name="7" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=1615124180]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "7"
+
+[node name="8" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=1846850628]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "8"
+
+[node name="9" type="Button" parent="VBoxContainer/MarginContainer2/GridContainer" unique_id=1706097629]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_mj6qc")
+theme_override_font_sizes/font_size = 72
+text = "9"

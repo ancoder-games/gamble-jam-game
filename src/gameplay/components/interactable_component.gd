@@ -26,6 +26,7 @@ func _mouse_enter() -> void:
 
 	hovered = true
 	hover_start.emit()
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 func _mouse_exit() -> void:
 	if !enabled: return
@@ -35,6 +36,7 @@ func _mouse_exit() -> void:
 
 	hovered = false
 	hover_end.emit()
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 func _physics_process(_delta: float) -> void:
 	if enabled and Input.is_action_just_pressed("interacted") and hovered:

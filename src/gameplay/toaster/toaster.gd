@@ -4,7 +4,9 @@ extends Node3D
 @onready var handle_interactable: InteractableComponent = %HandleInteractable
 @onready var knob_interactable: InteractableComponent = %KnobInteractable
 @onready var timer_sfx: AudioStreamPlayer3D = %TimerSFX
+@onready var toaster_label: ToasterLabel = %ToasterLabel
 
+var serial_number: int = 0
 
 func _ready() -> void:
 	Global.game_started.connect(_on_game_started)
@@ -19,6 +21,8 @@ func _on_timer_started() -> void:
 	timer_sfx.play()
 
 func _on_game_started() -> void:
+	serial_number = randi_range(int(pow(10, 7 - 1)), int(pow(10, 7) - 1))
+	toaster_label.change_serial_number(serial_number)
 	anim.play("start_game")
 
 func _on_handle_interacted() -> void:

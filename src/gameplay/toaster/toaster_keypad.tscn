@@ -1,24 +1,39 @@
 [gd_scene format=3 uid="uid://c4n87uqnemaex"]
 
+[ext_resource type="PackedScene" uid="uid://4hlse8nlt2pg" path="res://src/gameplay/toaster/keypad_ui.tscn" id="1_2ajt2"]
+[ext_resource type="Script" uid="uid://bn3mukgrxp73u" path="res://src/gameplay/toaster/toaster_keypad.gd" id="1_ywdri"]
+[ext_resource type="Script" uid="uid://bevxnsey2fsne" path="res://src/gameplay/toaster/keypad_ui.gd" id="3_2hc2g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2hc2g"]
+size = Vector3(0.75219727, 1, 0.09698486)
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_2ajt2"]
-viewport_path = NodePath("SubViewport")
+viewport_path = NodePath("MeshInstance3D/SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0tl1r"]
 resource_local_to_scene = true
 albedo_texture = SubResource("ViewportTexture_2ajt2")
 
 [sub_resource type="QuadMesh" id="QuadMesh_8naut"]
+size = Vector2(0.769, 1)
 
-[node name="ToasterKeypad" type="MeshInstance3D" unique_id=1609595180]
+[node name="ToasterKeypad" type="Area3D" unique_id=620424608]
+monitoring = false
+monitorable = false
+script = ExtResource("1_ywdri")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=267318819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.046051025)
+shape = SubResource("BoxShape3D_2hc2g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1609595180]
+unique_name_in_owner = true
 material_override = SubResource("StandardMaterial3D_0tl1r")
 mesh = SubResource("QuadMesh_8naut")
 
-[node name="SubViewport" type="SubViewport" parent="." unique_id=237568240]
+[node name="SubViewport" type="SubViewport" parent="MeshInstance3D" unique_id=237568240]
+unique_name_in_owner = true
+size = Vector2i(400, 520)
 
-[node name="Control" type="Control" parent="SubViewport" unique_id=1509290466]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="KeypadUI" parent="MeshInstance3D/SubViewport" unique_id=1294148953 instance=ExtResource("1_2ajt2")]
+script = ExtResource("3_2hc2g")

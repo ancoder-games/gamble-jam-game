@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://ddovsa4hida54" path="res://assets/sfx/timer_ticking.ogg" id="7_1srup"]
 [ext_resource type="AudioStream" uid="uid://cb5v8vqgfaeyq" path="res://assets/sfx/Toaster Spring Handle Push Down 2 - QuickSounds.com.mp3" id="8_mkm5i"]
 [ext_resource type="AudioStream" uid="uid://dwo0vsoc4l718" path="res://assets/sfx/freesound_community-wind-up2-106350.mp3" id="9_6upem"]
+[ext_resource type="PackedScene" uid="uid://c4n87uqnemaex" path="res://src/gameplay/toaster/toaster_keypad.tscn" id="10_d1yxb"]
 
 [sub_resource type="Animation" id="Animation_25xah"]
 length = 0.001
@@ -260,6 +261,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0051727295, 0.011306763, -0
 shape = SubResource("BoxShape3D_rkfhq")
 
 [node name="ToasterLabel" parent="." unique_id=1963025879 instance=ExtResource("6_8naut")]
+unique_name_in_owner = true
 transform = Transform3D(-0.8660254, 0.5, -9.7566044e-08, 8.742278e-08, -4.371139e-08, -1, -0.5, -0.8660254, -5.856215e-09, 0.14953332, -0.22744742, -0.052034378)
 
 [node name="TimerSFX" type="AudioStreamPlayer3D" parent="." unique_id=252216702]
@@ -276,6 +278,10 @@ volume_db = -15.0
 stream = ExtResource("9_6upem")
 volume_db = -15.0
 pitch_scale = 0.8
+
+[node name="ToasterKeypad" parent="." unique_id=1609595180 instance=ExtResource("10_d1yxb")]
+unique_name_in_owner = true
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.20528424, 0, 0.25172377)
 
 [editable path="ToasterModel"]
 [editable path="ToasterModel/Bread/BreadModel1"]
