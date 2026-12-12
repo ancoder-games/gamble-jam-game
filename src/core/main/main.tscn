@@ -34,9 +34,10 @@ environment = SubResource("Environment_tif62")
 
 [node name="CameraRig" parent="." unique_id=1105538375 instance=ExtResource("3_tif62")]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.49999997, 0, -0.49999997, 0.8660253, 0, -0.085, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=895227652 node_paths=PackedStringArray("camera_rig")]
-transform = Transform3D(-1, -4.664005e-14, -8.742273e-08, -7.5710325e-08, 0.49999985, 0.86602545, 4.3711307e-08, 0.86602545, -0.49999985, 0, -5.9604645e-08, 1.1920929e-07)
+transform = Transform3D(-1, -5.7053944e-14, -8.7422734e-08, -7.571034e-08, 0.49999994, 0.8660255, 4.3711307e-08, 0.8660255, -0.49999994, 0, -5.9604645e-08, 1.1920929e-07)
 light_energy = 0.5
 shadow_enabled = true
 script = ExtResource("4_ijhwt")
