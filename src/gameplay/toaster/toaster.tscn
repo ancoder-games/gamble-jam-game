@@ -323,7 +323,7 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0.252)
 
 [node name="ToasterWarning" parent="." unique_id=75651540 instance=ExtResource("13_5e52w")]
 unique_name_in_owner = true
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.04, -0.25546712)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.04, -0.25379634)
 
 [editable path="ToasterModel"]
 [editable path="ToasterModel/Bread/BreadModel1"]
