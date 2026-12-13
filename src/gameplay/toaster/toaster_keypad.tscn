@@ -105,5 +105,5 @@ libraries/ = SubResource("AnimationLibrary_b7i28")
 
 [node name="AppearSFX" type="AudioStreamPlayer3D" parent="." unique_id=1477754588]
 stream = ExtResource("3_2hc2g")
-volume_db = -30.0
-pitch_scale = 0.4
+volume_db = -20.0
+pitch_scale = 0.7
