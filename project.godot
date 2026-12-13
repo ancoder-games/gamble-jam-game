@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="gamble-game"
-run/main_scene="uid://bab4p2kybglsp"
+run/main_scene="uid://x8o7wfr3ccmx"
 config/features=PackedStringArray("4.8")
 config/icon="res://icon.svg"
 

@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://x8o7wfr3ccmx"]
+
+[ext_resource type="Script" uid="uid://qnhnb7ax061r" path="res://src/core/splash_screen/splash_screen.gd" id="1_a7vfu"]
+[ext_resource type="PackedScene" uid="uid://cb2gxcdyqrtda" path="res://src/core/splash_screen/shader_compiler.tscn" id="1_fxvy5"]
+[ext_resource type="FontFile" uid="uid://ixwyl0yp5bit" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_uygx1"]
+[ext_resource type="Script" uid="uid://c2fl5pifgu77" path="res://src/core/splash_screen/splash_screen_ui.gd" id="3_6ogk6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fxvy5"]
+font = ExtResource("2_uygx1")
+font_size = 80
+font_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="Animation" id="Animation_a7vfu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_uygx1"]
+resource_name = "fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a7vfu"]
+_data = {
+&"RESET": SubResource("Animation_a7vfu"),
+&"fade_out": SubResource("Animation_uygx1")
+}
+
+[node name="SplashScreen" type="Node" unique_id=1622516354]
+script = ExtResource("1_a7vfu")
+next_scene = "uid://bab4p2kybglsp"
+
+[node name="ShaderCompiler" parent="." unique_id=1634342386 instance=ExtResource("1_fxvy5")]
+
+[node name="SplashScreenUI" type="CanvasLayer" parent="." unique_id=1168666471]
+unique_name_in_owner = true
+layer = 100
+script = ExtResource("3_6ogk6")
+
+[node name="Control" type="Control" parent="SplashScreenUI" unique_id=1553051963]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="SplashScreenUI/Control" unique_id=698387774]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.827451, 0.827451, 0.827451, 1)
+
+[node name="Label" type="Label" parent="SplashScreenUI/Control/ColorRect" unique_id=9265991]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Compiling Shaders..."
+label_settings = SubResource("LabelSettings_fxvy5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SplashScreenUI" unique_id=108725642]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_a7vfu")
