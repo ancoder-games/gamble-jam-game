@@ -19,7 +19,7 @@ func _on_game_over() -> void:
 		subtext.text = "\"Is this edible?\""
 	else:
 		header.text = "You made toast!"
-		subtext.text = "\"Good job!\""
+		subtext.text = "Good job!"
 
 		
 	anim.play("appear")
