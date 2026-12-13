@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://be84chtkoqc7o" path="res://assets/sfx/swoosh.ogg" id="5_3j5od"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tpemf"]
-size = Vector3(0.25024414, 0.11035156, 0.018310547)
+size = Vector3(0.27734375, 0.11743164, 0.018310547)
 
 [sub_resource type="Animation" id="Animation_3j5od"]
 length = 0.001
@@ -71,7 +71,7 @@ _data = {
 }
 
 [node name="ToasterWarning" type="Sprite3D" unique_id=75651540]
-pixel_size = 0.001
+pixel_size = 0.0011
 shaded = true
 texture = ExtResource("1_p2vhh")
 script = ExtResource("2_3tbkk")
@@ -90,7 +90,7 @@ debug_color = Color(0, 0.6501247, 0.12664047, 0.41960785)
 
 [node name="ToasterKeypad" parent="." unique_id=620424608 instance=ExtResource("3_3lu7p")]
 unique_name_in_owner = true
-transform = Transform3D(-5.4639235e-09, 0.125, 0, -0.125, -5.4639235e-09, 0, 0, 0, 0.125, 0.049, 0, -0.001)
+transform = Transform3D(-6.5567085e-09, 0.15, 0, -0.15, -6.5567085e-09, 0, 0, 0, 0.15, 0.049, 0, -0.001)
 appear_on_ready = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=294359556]

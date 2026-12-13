@@ -219,6 +219,7 @@ placeholder_text = "0000000"
 alignment = 2
 max_length = 7
 editable = false
+context_menu_enabled = false
 flat = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=1502354566]
