@@ -20,6 +20,7 @@ func _ready() -> void:
 	handle_interactable.interacted.connect(_on_handle_interacted)
 	knob_interactable.interacted.connect(_on_knob_interacted)
 	keypad.ui.correct.connect(_on_keypad_correct)
+	toaster_warning.complete.connect(_on_warning_correct)
 	
 	knob_interactable.enabled = false
 	fire_vfx.stop()
@@ -39,6 +40,9 @@ func _toast_made() -> void:
 	anim.play("handle_up")
 	fire_vfx.stop()
 	Global.end_game()
+
+func _on_warning_correct() -> void:
+	_toast_made()
 
 func _on_game_over() -> void:
 	timer_sfx.stop()

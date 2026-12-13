@@ -8,10 +8,17 @@ class_name ToasterWarning
 
 var _enabled: bool = false
 
-func _ready() -> void:
-	sticker_interaction.interacted.connect(_on_sticker_interacted)
+signal complete
 
+func _ready() -> void:
+	keypad.ui.correct.connect(complete.emit)
+
+	sticker_interaction.interacted.connect(_on_sticker_interacted)
 	sticker_interaction.enabled = false
+
+func _on_keypad_complete() -> void:
+	complete.emit()
+	_enabled = false
 
 func _on_sticker_interacted() -> void:
 	anim.play("disappear")
@@ -21,3 +28,7 @@ func _on_sticker_interacted() -> void:
 func enable_interaction() -> void:
 	_enabled = true
 	sticker_interaction.enabled = true
+
+func _process(_delta: float) -> void:
+	if _enabled:
+		keypad.ui.correct_value = str(floori(fmod(Global.timer, 60)))[-1].repeat(7)

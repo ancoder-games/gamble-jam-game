@@ -6,7 +6,7 @@ signal game_over
 
 var game_active: bool = false
 var timer_active: bool = false
-var timer_max: float = 60.0
+var timer_max: float = 60.0 * 3
 var timer: float = 0.0
 
 func start_game() -> void:

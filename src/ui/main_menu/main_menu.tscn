@@ -7,7 +7,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_kh4jo"]
 font = ExtResource("1_2hyyg")
 font_size = 80
-font_color = Color(0.2, 0.2, 0.2, 1)
+font_color = Color(0.06798274, 0.06798274, 0.06798273, 1)
 
 [sub_resource type="Animation" id="Animation_osdni"]
 length = 0.001

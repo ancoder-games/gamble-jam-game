@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dxdjohhyvdlyd" path="res://src/gameplay/components/interactable_component.gd" id="2_tpemf"]
 [ext_resource type="PackedScene" uid="uid://c4n87uqnemaex" path="res://src/gameplay/toaster/toaster_keypad.tscn" id="3_3lu7p"]
 [ext_resource type="AudioStream" uid="uid://be84chtkoqc7o" path="res://assets/sfx/swoosh.ogg" id="5_3j5od"]
+[ext_resource type="FontFile" uid="uid://ixwyl0yp5bit" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="6_jusbb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tpemf"]
 size = Vector3(0.27734375, 0.11743164, 0.018310547)
@@ -101,3 +102,14 @@ libraries/ = SubResource("AnimationLibrary_3j5od")
 stream = ExtResource("5_3j5od")
 volume_db = -30.0
 pitch_scale = 0.65
+
+[node name="Hint" type="Label3D" parent="." unique_id=104031563]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.069, 0, -0.005)
+pixel_size = 0.0011
+render_priority = -1
+modulate = Color(0, 0, 0, 1)
+text = "00:0X
+XXXXXXX"
+font = ExtResource("6_jusbb")
+font_size = 24
+outline_size = 0
