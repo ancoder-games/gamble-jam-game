@@ -83,7 +83,6 @@ layer = 100
 script = ExtResource("3_6ogk6")
 
 [node name="Control" type="Control" parent="SplashScreenUI" unique_id=1553051963]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
