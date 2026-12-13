@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clpb6ulajn7wc"]
+
+[ext_resource type="Texture2D" uid="uid://cga0ce7uwlcse" path="res://assets/textures/warning.svg" id="1_p2vhh"]
+[ext_resource type="Script" uid="uid://dxdjohhyvdlyd" path="res://src/gameplay/components/interactable_component.gd" id="2_tpemf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tpemf"]
+size = Vector3(0.25024414, 0.11035156, 0.018310547)
+
+[node name="ToasterWarning" type="Sprite3D" unique_id=75651540]
+pixel_size = 0.001
+shaded = true
+texture = ExtResource("1_p2vhh")
+
+[node name="StickerInteractable" type="Area3D" parent="." unique_id=1093911810]
+script = ExtResource("2_tpemf")
+metadata/_custom_type_script = "uid://dxdjohhyvdlyd"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StickerInteractable" unique_id=67697133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.008178711)
+shape = SubResource("BoxShape3D_tpemf")
+debug_color = Color(0, 0.6501247, 0.12664047, 0.41960785)
