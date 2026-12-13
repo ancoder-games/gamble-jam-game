@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cuuxqxyjkvsh7" path="res://assets/BinbunVFX/fire_effects/effects/Fire/fire_07.tscn" id="1_7rrnb"]
 [ext_resource type="PackedScene" uid="uid://ggaimihhvv5k" path="res://assets/models/bread.blend" id="1_yyhlt"]
 [ext_resource type="PackedScene" uid="uid://rlnl60ljxg55" path="res://assets/models/toaster.blend" id="2_ik2mi"]
+[ext_resource type="Material" uid="uid://cjbywe8tt2dep" path="res://assets/materials/burnt.tres" id="2_xtjkb"]
 [ext_resource type="Material" uid="uid://k3jqhnm0wr30" path="res://assets/materials/outline.tres" id="4_fg7wq"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ik2mi"]
@@ -12,6 +13,9 @@ size = Vector3(0.2, 0.2, 0.2)
 
 [node name="BreadModel" parent="." unique_id=1928244302 instance=ExtResource("1_yyhlt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="Bread" parent="BreadModel" index="0" unique_id=860751273]
+material_overlay = ExtResource("2_xtjkb")
 
 [node name="ToasterModel" parent="." unique_id=1188177213 instance=ExtResource("2_ik2mi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5280604)
@@ -25,3 +29,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6145972)
 material_overlay = ExtResource("4_fg7wq")
 mesh = SubResource("BoxMesh_ik2mi")
+
+[editable path="BreadModel"]
