@@ -4,6 +4,8 @@ class_name ToasterKeypad
 ## Interactive 3D GUI
 ## Derived from https://github.com/godotengine/godot-demo-projects/blob/master/viewport/gui_in_3d/gui_3d.gd
 
+@export var appear_on_ready: bool = false
+
 @onready var subviewport: SubViewport = %SubViewport
 @onready var mesh_instance: MeshInstance3D = %MeshInstance3D
 @onready var ui: KeypadUI = %KeypadUI
@@ -17,6 +19,9 @@ func _ready() -> void:
     mesh_instance.scale = Vector3(0.001, 0.001, 0.001)
     ui.enabled = false
 
+    if appear_on_ready:
+        mesh_instance.scale = Vector3.ONE
+        ui.enabled = true
 
 func appear() -> void:
     anim.play("appear")

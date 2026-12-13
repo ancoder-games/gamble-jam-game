@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://clpb6ulajn7wc"]
 
 [ext_resource type="Texture2D" uid="uid://cga0ce7uwlcse" path="res://assets/textures/warning.svg" id="1_p2vhh"]
+[ext_resource type="Script" uid="uid://du04ccytfie03" path="res://src/gameplay/toaster/toaster_warning.gd" id="2_3tbkk"]
 [ext_resource type="Script" uid="uid://dxdjohhyvdlyd" path="res://src/gameplay/components/interactable_component.gd" id="2_tpemf"]
+[ext_resource type="PackedScene" uid="uid://c4n87uqnemaex" path="res://src/gameplay/toaster/toaster_keypad.tscn" id="3_3lu7p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tpemf"]
 size = Vector3(0.25024414, 0.11035156, 0.018310547)
@@ -10,12 +12,20 @@ size = Vector3(0.25024414, 0.11035156, 0.018310547)
 pixel_size = 0.001
 shaded = true
 texture = ExtResource("1_p2vhh")
+script = ExtResource("2_3tbkk")
 
 [node name="StickerInteractable" type="Area3D" parent="." unique_id=1093911810]
+unique_name_in_owner = true
 script = ExtResource("2_tpemf")
+enabled = false
 metadata/_custom_type_script = "uid://dxdjohhyvdlyd"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StickerInteractable" unique_id=67697133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.008178711)
 shape = SubResource("BoxShape3D_tpemf")
 debug_color = Color(0, 0.6501247, 0.12664047, 0.41960785)
+
+[node name="ToasterKeypad" parent="." unique_id=620424608 instance=ExtResource("3_3lu7p")]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 0, 0, 0, 0.1, 0.049, 0, -0.005)
+appear_on_ready = true

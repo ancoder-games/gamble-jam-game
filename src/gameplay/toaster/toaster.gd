@@ -2,12 +2,13 @@ extends Node3D
 
 @export var burnt_material: StandardMaterial3D
 @onready var anim: AnimationPlayer = %AnimationPlayer
-@onready var handle_interactable: InteractableComponent = %HandleInteractable
-@onready var knob_interactable: InteractableComponent = %KnobInteractable
 @onready var timer_sfx: AudioStreamPlayer3D = %TimerSFX
 @onready var fire_vfx: VFXFireController = %FireVFX
+@onready var handle_interactable: InteractableComponent = %HandleInteractable
+@onready var knob_interactable: InteractableComponent = %KnobInteractable
 @onready var toaster_label: ToasterLabel = %ToasterLabel
 @onready var keypad: ToasterKeypad = %ToasterKeypad
+@onready var toaster_warning: ToasterWarning = %ToasterWarning
 
 var serial_number: String = ""
 
@@ -47,8 +48,9 @@ func _on_timer_started() -> void:
 	keypad.appear()
 
 func _on_keypad_correct() -> void:
-	_toast_made()
-	
+	toaster_warning.enable_interaction()
+	# _toast_made()
+
 func _on_game_started() -> void:
 	burnt_material.albedo_color.a = 0.0
 	_generate_serial_number()
