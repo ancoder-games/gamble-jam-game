@@ -6,7 +6,7 @@ const outline_material: Material = preload("uid://k3jqhnm0wr30")
 @export var enabled: bool = true:
 	set(value): _mouse_exit(); enabled = value
 
-@export var mesh: MeshInstance3D
+@export var mesh: GeometryInstance3D
 
 signal interacted
 signal hover_start

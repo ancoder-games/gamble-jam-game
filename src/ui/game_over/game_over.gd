@@ -21,7 +21,6 @@ func _on_game_over() -> void:
 		header.text = "You made toast!"
 		subtext.text = "Good job!"
 
-		
 	anim.play("appear")
 
 func _on_main_menu_pressed() -> void:
