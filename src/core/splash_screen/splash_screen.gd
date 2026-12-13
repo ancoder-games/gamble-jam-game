@@ -8,7 +8,7 @@ func _ready() -> void:
 	var scene: PackedScene = load(next_scene)
 	
 	# Wait for shaders/materials to cache to prevent stutters later
-	await get_tree().create_timer(2.5).timeout
+	await get_tree().create_timer(4.0).timeout
 	
 	splash_screen_ui.reveal()
 
