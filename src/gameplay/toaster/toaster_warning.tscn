@@ -104,11 +104,12 @@ volume_db = -30.0
 pitch_scale = 0.65
 
 [node name="Hint" type="Label3D" parent="." unique_id=104031563]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.069, 0, -0.005)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.07837322, 0, -0.005)
 pixel_size = 0.0011
 render_priority = -1
 modulate = Color(0, 0, 0, 1)
-text = "00:0X
+text = "YY:YX
+Enter:
 XXXXXXX"
 font = ExtResource("6_jusbb")
 font_size = 24
