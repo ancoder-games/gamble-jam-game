@@ -22,7 +22,7 @@ func _input(event: InputEvent) -> void:
 			if e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				target_zoom += zoom_sensitivity
 
-			target_zoom = clampf(target_zoom, 0.75, 2.0)
+			target_zoom = clampf(target_zoom, 0.65, 2.0)
 
 	if event is InputEventMouseMotion:
 		var e: InputEventMouseMotion = event
